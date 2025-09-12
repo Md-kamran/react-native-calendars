@@ -44,7 +44,6 @@ const TimelineHours = (props: TimelineHoursProps) => {
     date,
     unavailableHours,
     backgroundFillHours,
-    unavailableHoursColor,
     styles,
     onBackgroundLongPress,
     onBackgroundLongPressOut,
@@ -59,28 +58,22 @@ const TimelineHours = (props: TimelineHoursProps) => {
   const dynamicBackgroundHoursBlocks = (data: any) =>
     useMemo(() => {
       if (data && Array.isArray(data)) {
-        const currentDateBlocks = data?.filter(block =>
-          block?.start?.startsWith(date || ''),
-        );
+        const currentDateBlocks = data?.filter(block => block?.start?.startsWith(date || ''));
         return currentDateBlocks.map(block => {
           const startTime = new Date(block?.start);
           const endTime = new Date(block?.end);
-          const startHour =
-            startTime?.getHours() + startTime?.getMinutes() / 60;
+          const startHour = startTime?.getHours() + startTime?.getMinutes() / 60;
           const endHour = endTime?.getHours() + endTime?.getMinutes() / 60;
           return {
-            top:
-              ((startHour - start) / (end - start)) *
-              (HOUR_BLOCK_HEIGHT * (end - start)),
+            top: ((startHour - start) / (end - start)) * (HOUR_BLOCK_HEIGHT * (end - start)),
             height: (endHour - startHour) * HOUR_BLOCK_HEIGHT,
             backgroundColor: block?.color,
-            ...(block?.lineColor && { lineColor: block?.lineColor }),
-            ...(block?.type && { type: block?.type }),
+            ...(block?.lineColor && {lineColor: block?.lineColor}),
+            ...(block?.type && {type: block?.type})
           };
         });
       }
     }, [date, start, end]);
-  
 
   const lastLongPressEventTime = useRef<NewEventTime>();
   // const offset = this.calendarHeight / (end - start);
@@ -88,7 +81,6 @@ const TimelineHours = (props: TimelineHoursProps) => {
 
   const backgroundHoursBlocks = dynamicBackgroundHoursBlocks(backgroundFillHours);
   const unavailableHoursBlocks = dynamicBackgroundHoursBlocks(unavailableHours);
-
 
   const hours = useMemo(() => {
     return range(start, end + 1).map(i => {
@@ -163,40 +155,32 @@ const TimelineHours = (props: TimelineHoursProps) => {
   return (
     <>
       <TouchableWithoutFeedback onLongPress={handleBackgroundPress} onPressOut={handlePressOut}>
-        <View style={StyleSheet.absoluteFillObject} >
-          {backgroundHoursBlocks.map((block, index) => (
+        <View style={StyleSheet.absoluteFillObject}>
+          {backgroundHoursBlocks?.map((block, index) => (
             <Pressable
-              onPress={(event) => handleFillBackgroundClick(event, block)}
+              onPress={event => handleFillBackgroundClick(event, block)}
               key={index}
-              style={[
-                styles.backgroundFillHoursBlock,
-                block,
-                {left: timelineLeftInset}
-              ]}
+              style={[styles.backgroundFillHoursBlock, block, {left: timelineLeftInset}]}
             ></Pressable>
           ))}
         </View>
       </TouchableWithoutFeedback>
-      {unavailableHoursBlocks.map((block, index) => (
+      {unavailableHoursBlocks?.map((block, index) => (
         <Pressable
-          onPress={(event) => handleUnavailableHoursClick(event, block)}
+          onPress={event => handleUnavailableHoursClick(event, block)}
           key={index}
-          style={[
-            styles.unavailableHoursBlock,
-            block,
-            {left: timelineLeftInset}
-          ]}
+          style={[styles.unavailableHoursBlock, block, {left: timelineLeftInset}]}
         >
-          <View style={[styles.patternContainer,{backgroundColor: block.backgroundColor}]}>
-            {Array.from({ length: 200 }).map((_, index) => (
+          <View style={[styles.patternContainer, {backgroundColor: block.backgroundColor}]}>
+            {Array.from({length: 200}).map((_, index) => (
               <View
                 key={index}
                 style={[
                   styles.horizontalLine,
                   {
                     top: index * 10,
-                    backgroundColor: block?.lineColor,
-                  },
+                    backgroundColor: block?.lineColor
+                  }
                 ]}
               />
             ))}
@@ -207,25 +191,36 @@ const TimelineHours = (props: TimelineHoursProps) => {
       {hours.map(({timeText, time}, index) => {
         return (
           <React.Fragment key={time}>
-            <Text key={`timeLabel${time}`} style={[styles.timeLabel, {top: offset * index - 6, width: timelineLeftInset - 16}]}>
+            <Text
+              key={`timeLabel${time}`}
+              style={[styles.timeLabel, {top: offset * index - 6, width: timelineLeftInset - 16}]}
+            >
               {timeText}
             </Text>
-              <View
-                key={`line${time}`}
-                testID={`${testID}.${time}.line`}
-                style={[styles.line, {top: offset * index, width: dimensionWidth - EVENT_DIFF, left: timelineLeftInset - 16}]}
-              />
-            {halfHourLines ?
+            <View
+              key={`line${time}`}
+              testID={`${testID}.${time}.line`}
+              style={[
+                styles.line,
+                {top: offset * index, width: dimensionWidth - EVENT_DIFF, left: timelineLeftInset - 16}
+              ]}
+            />
+            {halfHourLines ? (
               <View
                 key={`lineHalf${time}`}
                 testID={`${testID}.${time}.lineHalf`}
-                style={[styles.line, {top: offset * (index + 0.5), width: dimensionWidth - EVENT_DIFF, left: timelineLeftInset - 16}]}
+                style={[
+                  styles.line,
+                  {top: offset * (index + 0.5), width: dimensionWidth - EVENT_DIFF, left: timelineLeftInset - 16}
+                ]}
               />
-              : null}
+            ) : null}
           </React.Fragment>
         );
       })}
-      {times(numberOfDays, (index) => <View key={index} style={[styles.verticalLine, {right: (index + 1) * width / numberOfDays}]} />)}
+      {times(numberOfDays, index => (
+        <View key={index} style={[styles.verticalLine, {right: ((index + 1) * width) / numberOfDays}]} />
+      ))}
     </>
   );
 };

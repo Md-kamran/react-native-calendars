@@ -13,17 +13,18 @@ interface PopulateOptions {
 }
 
 export interface UnavailableHours {
-  start: string;
-  end: string;
+  start: number;
+  end: number;
   color: string;
   lineColor: string;
   type: string;
 }
 
 export interface backgroundHours {
-  start: string;
-  end: string;
+  start: number;
+  end: number;
   color: string;
+  backgroundColor: string;
 }
 
 interface UnavailableHoursOptions {

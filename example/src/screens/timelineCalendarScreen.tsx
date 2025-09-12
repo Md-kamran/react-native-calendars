@@ -111,9 +111,12 @@ export default class TimelineCalendarScreen extends Component {
     // scrollToFirst: true,
     // start: 0,
     // end: 24,
-    unavailableHours: [{start: 0, end: 6}, {start: 22, end: 24}],
+    unavailableHours: [
+      {start: 0, end: 6, color: '#F8F9FA', lineColor: '#D8D8D8', type: 'disabled'},
+      {start: 22, end: 24, color: '#F8F9FA', lineColor: '#D8D8D8', type: 'disabled'}
+    ],
     overlapEventsSpacing: 8,
-    rightEdgeSpacing: 24,
+    rightEdgeSpacing: 24
   };
 
   render() {

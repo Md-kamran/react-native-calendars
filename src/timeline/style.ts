@@ -7,7 +7,6 @@ const LINE_COLOR = '#D8D8D8';
 const TIME_LABEL_COLOR = '#AAAAAA';
 const EVENT_TEXT_COLOR = '#615B73';
 const NOW_INDICATOR_COLOR = 'red';
-const UNAVAILABLE_HOURS_BLOCK_COLOR = '#F8F9FA';
 
 export default function styleConstructor(theme: Theme = {}, calendarHeight: number) {
   const appStyle = {...defaultStyle, ...theme};
@@ -15,7 +14,7 @@ export default function styleConstructor(theme: Theme = {}, calendarHeight: numb
   return StyleSheet.create({
     container: {
       backgroundColor: appStyle.calendarBackground,
-      ...appStyle.timelineContainer,
+      ...appStyle.timelineContainer
     },
     contentStyle: {
       backgroundColor: appStyle.calendarBackground,
@@ -42,7 +41,7 @@ export default function styleConstructor(theme: Theme = {}, calendarHeight: numb
     },
     nowIndicatorLine: {
       height: 1,
-      backgroundColor: NOW_INDICATOR_COLOR, 
+      backgroundColor: NOW_INDICATOR_COLOR,
       ...appStyle.nowIndicatorLine,
       position: 'absolute',
       left: 0,
@@ -70,22 +69,22 @@ export default function styleConstructor(theme: Theme = {}, calendarHeight: numb
     },
     unavailableHoursBlock: {
       position: 'absolute',
-      right: 0,
+      right: 0
     },
     patternContainer: {
-      position: 'relative', 
+      position: 'relative',
       overflow: 'hidden',
       height: '100%',
       zIndex: 10
     },
     horizontalLine: {
-      height: 1, 
-      width: '100%', 
-      position: 'absolute',
+      height: 1,
+      width: '100%',
+      position: 'absolute'
     },
     backgroundFillHoursBlock: {
       position: 'absolute',
-      right: 0,
+      right: 0
     },
     event: {
       opacity: 1,
@@ -97,7 +96,7 @@ export default function styleConstructor(theme: Theme = {}, calendarHeight: numb
       alignItems: 'flex-start',
       overflow: 'hidden',
       minHeight: 25,
-      marginLeft: 2,
+      marginLeft: 2
     },
     eventTitle: {
       color: EVENT_TEXT_COLOR,
