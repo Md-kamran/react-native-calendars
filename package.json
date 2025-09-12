@@ -7,6 +7,9 @@
   "scripts": {
     "build": "xcodebuild -project ios/CalendarsExample.xcodeproj build",
     "build:ts": "tsc",
+    "build:lib": "yarn clean:lib && yarn build:ts && yarn copy-assets",
+    "clean:lib": "rm -rf lib",
+    "copy-assets": "cp src/testIDs.js lib/src/ && cp -r src/img lib/src/ && cp -r src/calendar/img lib/src/calendar/ && cp -r src/agenda/img lib/src/agenda/",
     "build:dev": "tsc --noEmit",
     "build:docs": "node ./scripts/build-docs.js",
     "e2e": "node ./scripts/test-e2e.js --release",
